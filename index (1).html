@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hướng dẫn hiệu ứng CSS cơ bản</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f4f6f9;
+  color: #222;
+}
+header {
+  background: #2454a6;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+header h1 { margin: 0; }
+main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+section {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h2 { color: #2454a6; margin-top: 0; }
+h3 { margin-bottom: 8px; }
+nav a { color: #2454a6; margin-right: 15px; }
+pre {
+  background: #f2f4f7;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 14px;
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.panel { border: 1px solid #ccc; min-width: 0; }
+.panel h4 {
+  background: #e8eef7;
+  margin: 0;
+  padding: 10px;
+}
+.panel pre { margin: 0; }
+.result iframe {
+  width: 100%;
+  height: 170px;
+  border: 0;
+  display: block;
+}
+.replay { display: block; margin: 0 auto 12px; padding: 6px 10px; }
+.note { background: #fff6dd; padding: 10px; margin-top: 15px; }
+.note p { margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+th { background: #e8eef7; }
+footer { text-align: center; padding: 15px; }
+@media (max-width: 850px) {
+  .three { grid-template-columns: 1fr; }
+}
+
+.explanation { margin-top: 15px; padding: 12px 15px; background: #f4f6f9; border-left: 3px solid #2454a6; }
+.explanation h4 { margin: 0 0 6px; color: #2454a6; }
+.explanation ul { margin: 0; padding-left: 20px; }
+.explanation li + li { margin-top: 4px; }
+.explanation code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header><h1>Hướng dẫn hiệu ứng CSS cơ bản</h1><p>Tài liệu dành cho học sinh • Hover, Transition, Transform và Animation</p></header>
+<main>
+<section><h2>Mục tiêu của tài liệu</h2><p>Hiểu cách tạo hiệu ứng cho các phần tử trên trang web bằng CSS. Đọc lý thuyết, xem mã HTML, CSS và di chuột vào kết quả để quan sát. Mã ví dụ chỉ tập trung vào các thuộc tính cần thiết để tạo hiệu ứng.</p><nav aria-label="Mục lục"><a href="#hover">1. Hover</a><a href="#transition">2. Transition</a><a href="#transform">3. Transform</a><a href="#animation">4. Animation</a><a href="#compare">5. So sánh</a><a href="#practice">6. Thực hành nâng cao</a></nav></section>
+<section id="hover"><h2>1. Hover – Hiệu ứng khi di chuột</h2><h3>Hover là gì?</h3><p><code>:hover</code> là bộ chọn trạng thái trong CSS, dùng để thay đổi kiểu hiển thị của một phần tử khi con trỏ chuột nằm trên phần tử đó.</p><pre class="syntax"><code>.ten-lop:hover {
+  /* Thuộc tính muốn thay đổi */
+}</code></pre><p>Ví dụ: đổi màu nền, đổi màu chữ hoặc thay đổi kích thước. Khi rời chuột, phần tử trở về trạng thái ban đầu.</p><div class="example"><h3>Ví dụ: Đổi màu nút khi di chuột</h3><p>Di chuột vào nút rồi đưa chuột ra ngoài để xem màu thay đổi ngay lập tức.</p><div class="three">
+<div class="panel"><h4>1. Mã HTML</h4><pre><code>&lt;button class="nut"&gt;Di chuột vào&lt;/button&gt;</code></pre></div>
+<div class="panel"><h4>2. Mã CSS</h4><pre><code>.nut {
+  background-color: blue;
+  color: white;
+  padding: 10px;
+}
+
+.nut:hover {
+  background-color: orange;
+}</code></pre></div>
+<div class="panel result"><h4>3. Kết quả minh họa</h4><iframe sandbox="allow-same-origin" srcdoc='&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;body { margin: 0; padding: 16px; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 130px; gap: 8px; flex-wrap: wrap; box-sizing: border-box; }
+.nut {
+  background-color: blue;
+  color: white;
+  padding: 10px;
+}
+
+.nut:hover {
+  background-color: orange;
+}&lt;/style&gt;&lt;body&gt;&lt;button class="nut"&gt;Di chuột vào&lt;/button&gt;&lt;/body&gt;&lt;/html&gt;' title="Ví dụ: Đổi màu nút khi di chuột"></iframe></div>
+</div><div class="explanation"><h4>Giải thích ví dụ</h4><ul><li><strong>HTML:</strong> <code>class="nut"</code> đặt tên lớp cho nút để CSS có thể chọn và định dạng nút.</li><li><strong>Trạng thái ban đầu:</strong> <code>.nut</code> tạo nền xanh, chữ trắng và khoảng đệm 10px.</li><li><strong>Khi di chuột:</strong> <code>.nut:hover</code> đổi nền sang màu cam. Khi rời chuột, nền trở lại màu xanh ngay lập tức.</li></ul></div></div></section>
+<section id="transition"><h2>2. Transition – Chuyển đổi mượt mà</h2><h3>Transition là gì?</h3><p><code>transition</code> giúp giá trị CSS có thể chuyển đổi dần từ trạng thái này sang trạng thái khác thay vì thay đổi đột ngột.</p><pre class="syntax"><code>transition: thuộc-tính thời-gian;
+
+/* Ví dụ */
+transition: background-color 0.5s;</code></pre><ul><li><code>property</code>: thuộc tính muốn chuyển đổi, ví dụ <code>background-color</code> hoặc <code>transform</code>.</li><li><code>duration</code>: thời gian chuyển đổi, ví dụ <code>0.5s</code>.</li></ul><h3>Phân biệt Hover và Transition</h3><p><strong>Hover</strong> xác định khi nào kiểu hiển thị thay đổi. <strong>Transition</strong> xác định sự thay đổi diễn ra như thế nào. Transition không tự làm phần tử thay đổi nếu không có sự thay đổi giá trị CSS.</p><div class="example"><h3>Ví dụ: Có và không có Transition</h3><p>Di chuột lần lượt vào hai nút. Cả hai đều đổi màu, nhưng chỉ nút thứ hai chuyển màu từ từ.</p><div class="three">
+<div class="panel"><h4>1. Mã HTML</h4><pre><code>&lt;button class="nut"&gt;Chỉ Hover&lt;/button&gt;
+&lt;button class="nut cham"&gt;Có Transition&lt;/button&gt;</code></pre></div>
+<div class="panel"><h4>2. Mã CSS</h4><pre><code>.nut {
+  background-color: blue;
+  color: white;
+  padding: 10px;
+}
+
+.nut:hover {
+  background-color: orange;
+}
+
+.cham {
+  transition: background-color 0.5s;
+}</code></pre></div>
+<div class="panel result"><h4>3. Kết quả minh họa</h4><iframe sandbox="allow-same-origin" srcdoc='&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;body { margin: 0; padding: 16px; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 130px; gap: 8px; flex-wrap: wrap; box-sizing: border-box; }
+.nut {
+  background-color: blue;
+  color: white;
+  padding: 10px;
+}
+
+.nut:hover {
+  background-color: orange;
+}
+
+.cham {
+  transition: background-color 0.5s;
+}&lt;/style&gt;&lt;body&gt;&lt;button class="nut"&gt;Chỉ Hover&lt;/button&gt;
+&lt;button class="nut cham"&gt;Có Transition&lt;/button&gt;&lt;/body&gt;&lt;/html&gt;' title="Ví dụ: Có và không có Transition"></iframe></div>
+</div><div class="explanation"><h4>Giải thích ví dụ</h4><ul><li><strong>HTML:</strong> Cả hai nút đều có class <code>nut</code>. Nút thứ hai có thêm class <code>cham</code>.</li><li><strong>Hover:</strong> <code>.nut:hover</code> làm cả hai nút đổi nền từ xanh sang cam khi di chuột vào.</li><li><strong>Transition:</strong> <code>transition: background-color 0.5s;</code> làm màu nền của nút thứ hai chuyển đổi từ từ trong 0,5 giây, cả khi đưa chuột vào và khi rời chuột.</li></ul></div></div><div class="note"><p><strong>Lưu ý:</strong> Nên khai báo <code>transition</code> trong trạng thái ban đầu để hiệu ứng mượt cả khi đưa chuột vào và khi rời chuột.</p></div></section>
+<section id="transform"><h2>3. Transform – Biến đổi phần tử</h2><p><code>transform</code> thay đổi cách phần tử được hiển thị về kích thước, vị trí hoặc góc xoay mà không cần thay đổi bố cục xung quanh.</p><div class="table-scroll"><table><thead><tr><th>Hàm</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><code>scale(1.2)</code></td><td>Phóng to thành 120% kích thước ban đầu.</td></tr><tr><td><code>rotate(10deg)</code></td><td>Xoay 10 độ.</td></tr><tr><td><code>translateX(20px)</code></td><td>Di chuyển sang phải 20px.</td></tr><tr><td><code>translateY(-10px)</code></td><td>Di chuyển lên trên 10px.</td></tr></tbody></table></div><div class="example"><h3>Ví dụ: Phóng to và xoay một hộp</h3><p>Di chuột vào hộp để thấy kích thước và góc xoay thay đổi cùng lúc.</p><div class="three">
+<div class="panel"><h4>1. Mã HTML</h4><pre><code>&lt;div class="hop"&gt;&lt;/div&gt;</code></pre></div>
+<div class="panel"><h4>2. Mã CSS</h4><pre><code>.hop {
+  width: 80px;
+  height: 80px;
+  background-color: green;
+  transition: transform 0.4s;
+}
+
+.hop:hover {
+  transform: scale(1.2) rotate(10deg);
+}</code></pre></div>
+<div class="panel result"><h4>3. Kết quả minh họa</h4><iframe sandbox="allow-same-origin" srcdoc='&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;body { margin: 0; padding: 16px; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 130px; gap: 8px; flex-wrap: wrap; box-sizing: border-box; }
+.hop {
+  width: 80px;
+  height: 80px;
+  background-color: green;
+  transition: transform 0.4s;
+}
+
+.hop:hover {
+  transform: scale(1.2) rotate(10deg);
+}&lt;/style&gt;&lt;body&gt;&lt;div class="hop"&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;' title="Ví dụ: Phóng to và xoay một hộp"></iframe></div>
+</div><div class="explanation"><h4>Giải thích ví dụ</h4><ul><li><strong>HTML:</strong> <code>&lt;div class="hop"&gt;&lt;/div&gt;</code> tạo một phần tử để hiển thị hình vuông.</li><li><strong>Trạng thái ban đầu:</strong> <code>width</code> và <code>height</code> đặt kích thước 80 × 80px, <code>background-color</code> tạo nền xanh lá.</li><li><strong>Khi di chuột:</strong> <code>scale(1.2)</code> phóng to hộp thêm 20%; <code>rotate(10deg)</code> xoay hộp 10 độ theo chiều kim đồng hồ.</li><li><strong>Transition:</strong> <code>transition: transform 0.4s;</code> làm các biến đổi diễn ra mượt trong 0,4 giây. Khi rời chuột, hộp trở về trạng thái ban đầu.</li></ul></div></div></section>
+<section id="animation"><h2>4. Animation – Tạo chuyển động tự động</h2><h3>Animation là gì?</h3><p><code>animation</code> cho phép phần tử chuyển động theo các trạng thái đã xác định bằng <code>@keyframes</code>. Hiệu ứng có thể tự chạy hoặc lặp lại mà không cần di chuột.</p><pre class="syntax"><code>@keyframes tenHieuUng {
+  from { /* Trạng thái đầu */ }
+  to { /* Trạng thái cuối */ }
+}
+
+.phan-tu {
+  animation: tenHieuUng 2s;
+}</code></pre><p>Có thể sử dụng <code>0%</code>, <code>50%</code>, <code>100%</code> để tạo nhiều giai đoạn. <code>infinite</code> cho phép lặp liên tục và <code>alternate</code> đảo chiều sau mỗi lượt.</p><div class="example"><h3>Ví dụ: Hộp tự di chuyển</h3><p>Quan sát hộp di chuyển qua lại mà không cần di chuột. Mỗi lượt di chuyển mất 2 giây.</p><div class="three">
+<div class="panel"><h4>1. Mã HTML</h4><pre><code>&lt;div class="hop"&gt;&lt;/div&gt;</code></pre></div>
+<div class="panel"><h4>2. Mã CSS</h4><pre><code>.hop {
+  width: 50px;
+  height: 50px;
+  background-color: purple;
+  animation: diChuyen 2s infinite alternate;
+}
+
+@keyframes diChuyen {
+  from { transform: translateX(0); }
+  to { transform: translateX(100px); }
+}</code></pre></div>
+<div class="panel result"><h4>3. Kết quả minh họa</h4><iframe sandbox="allow-same-origin" srcdoc='&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;body { margin: 0; padding: 50px 15px; box-sizing: border-box; }
+.hop {
+  width: 50px;
+  height: 50px;
+  background-color: purple;
+  animation: diChuyen 2s infinite alternate;
+}
+
+@keyframes diChuyen {
+  from { transform: translateX(0); }
+  to { transform: translateX(100px); }
+}&lt;/style&gt;&lt;body&gt;&lt;div class="hop"&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;' title="Ví dụ: Hộp tự di chuyển"></iframe><button class="replay" onclick="const f=this.previousElementSibling;f.srcdoc=f.srcdoc" type="button">Chạy lại hiệu ứng</button></div>
+</div><div class="explanation"><h4>Giải thích ví dụ</h4><ul><li><strong>HTML và CSS ban đầu:</strong> Thẻ <code>div</code> có class <code>hop</code> được tạo thành hình vuông màu tím, kích thước 50 × 50px.</li><li><strong>Khai báo chuyển động:</strong> <code>@keyframes diChuyen</code> đặt tên cho hiệu ứng. <code>from</code> là vị trí ban đầu, <code>to</code> là vị trí cách sang phải 100px.</li><li><strong>Chạy hiệu ứng:</strong> <code>animation: diChuyen 2s infinite alternate;</code> chạy hiệu ứng <code>diChuyen</code>, mỗi lượt mất 2 giây. <code>infinite</code> lặp liên tục, <code>alternate</code> đảo chiều sau mỗi lượt.</li><li><strong>Kết quả:</strong> Hộp tự động di chuyển qua lại mà không cần di chuột.</li></ul></div></div></section>
+<section id="compare"><h2>5. So sánh các hiệu ứng</h2><div class="table-scroll"><table><thead><tr><th>Kiến thức</th><th>Vai trò</th><th>Ví dụ</th></tr></thead><tbody><tr><td><code>:hover</code></td><td>Áp dụng kiểu khi di chuột vào.</td><td>Đổi màu nút.</td></tr><tr><td><code>transition</code></td><td>Làm thay đổi giá trị CSS diễn ra từ từ.</td><td>Đổi màu trong 0,5 giây.</td></tr><tr><td><code>transform</code></td><td>Biến đổi hình dạng, vị trí hoặc kích thước hiển thị.</td><td>Phóng to, xoay hộp.</td></tr><tr><td><code>animation</code></td><td>Chạy hiệu ứng theo các giai đoạn đã định.</td><td>Hộp tự di chuyển qua lại.</td></tr></tbody></table></div><p><strong>Ghi nhớ:</strong> Hover là trạng thái, Transition làm mượt, Transform biến đổi, Animation tạo chuỗi chuyển động.</p></section>
+<section id="practice"><h2>6. Bài tập thực hành nâng cao</h2><h3>Đề bài: Tạo hiệu ứng chữ xuất hiện dần (Fade-in)</h3><p>Thiết kế một đoạn văn bản chào mừng có hiệu ứng xuất hiện dần khi trang được tải.</p><p><strong>Yêu cầu:</strong></p><ul><li>Tạo đoạn văn bản bằng thẻ <code>&lt;p&gt;</code>, có màu xanh và in đậm.</li><li>Ban đầu chữ trong suốt (<code>opacity: 0</code>), sau đó hiện rõ (<code>opacity: 1</code>).</li><li>Sử dụng <code>@keyframes</code> và <code>animation</code> để tạo hiệu ứng trong 2 giây.</li><li>Hiệu ứng chỉ chạy một lần và chữ vẫn hiển thị sau khi kết thúc (<code>forwards</code>).</li></ul><div class="example"><h3>Mã minh họa và kết quả</h3><p>Bấm “Chạy lại hiệu ứng” để quan sát chữ xuất hiện dần từ đầu.</p><div class="three">
+<div class="panel"><h4>1. Mã HTML</h4><pre><code>&lt;p class="loi-chao"&gt;Chào mừng bạn!&lt;/p&gt;</code></pre></div>
+<div class="panel"><h4>2. Mã CSS</h4><pre><code>.loi-chao {
+  color: blue;
+  font-weight: bold;
+  animation: hienDan 2s forwards;
+}
+
+@keyframes hienDan {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}</code></pre></div>
+<div class="panel result"><h4>3. Kết quả minh họa</h4><iframe sandbox="allow-same-origin" srcdoc='&lt;!doctype html&gt;&lt;html lang="vi"&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;body { margin: 0; padding: 16px; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 130px; gap: 8px; flex-wrap: wrap; box-sizing: border-box; }
+.loi-chao {
+  color: blue;
+  font-weight: bold;
+  animation: hienDan 2s forwards;
+}
+
+@keyframes hienDan {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}&lt;/style&gt;&lt;body&gt;&lt;p class="loi-chao"&gt;Chào mừng bạn!&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;' title="Mã minh họa và kết quả"></iframe><button class="replay" onclick="const f=this.previousElementSibling;f.srcdoc=f.srcdoc" type="button">Chạy lại hiệu ứng</button></div>
+</div><div class="explanation"><h4>Giải thích ví dụ</h4><ul><li><strong>HTML:</strong> Thẻ <code>&lt;p&gt;</code> chứa lời chào và có class <code>loi-chao</code> để áp dụng CSS.</li><li><strong>Định dạng chữ:</strong> <code>color: blue;</code> tạo chữ màu xanh, <code>font-weight: bold;</code> làm chữ in đậm.</li><li><strong>Tạo hiệu ứng:</strong> <code>@keyframes hienDan</code> thay đổi <code>opacity</code> từ 0 (trong suốt hoàn toàn) đến 1 (hiển thị rõ hoàn toàn).</li><li><strong>Chạy hiệu ứng:</strong> <code>animation: hienDan 2s forwards;</code> làm chữ hiện dần trong 2 giây. Mặc định hiệu ứng chạy một lần; <code>forwards</code> giữ trạng thái cuối sau khi kết thúc.</li></ul></div></div><div class="note"><p><strong>Thử thêm:</strong> Thay đổi thời gian từ 2 giây thành 4 giây và quan sát kết quả.</p></div></section>
+</main><footer>Tài liệu học tập CSS • Tin học 12</footer>
+</body></html>
